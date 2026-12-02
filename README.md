@@ -6,14 +6,6 @@ Initial development (cycle-accurate CPU implementation, PPU implementation, and 
 
 In 2026 I started incorporating AI assistance to expand mapper support and use this for experiments with machine learning.
 
-## Why an NES Emulator?
-
-The NES is a fascinating machine to emulate. It's simple enough to be tractable (the 6502 has only 56 instructions, though with addressing modes that expands to 151 official opcodes plus dozens of "illegal" ones), but complex enough to be interesting. The real challenge isn't the CPU—it's the PPU.
-
-The Picture Processing Unit is where things get weird. It's not a framebuffer-based system. Instead, the PPU renders pixels in real-time, racing the electron beam across the screen. Games exploit this timing in creative ways: they change scroll positions mid-scanline, swap pattern tables during vblank, and trigger sprite-0 hits to split the screen. Getting these timing-dependent tricks right requires understanding not just *what* the hardware does, but *when* it does it.
-
-This project is my attempt to understand that timing at a deep level.
-
 ## Current State
 
 **What works:**
@@ -66,18 +58,6 @@ The emulator is structured around trait-based abstractions that mirror the NES h
 - `Mappable` — Cartridge mapper interface for bank switching
 
 The CPU ticks the bus, which ticks the PPU at a 3:1 ratio (the PPU runs at 5.37 MHz vs the CPU's 1.79 MHz). This timing relationship is critical for accurate emulation.
-
-## What I've Learned
-
-Building this has taught me things about hardware design that I wouldn't have learned any other way:
-
-**The PPU is a state machine, not a graphics card.** Modern GPUs accept commands and render frames. The NES PPU is a circuit that outputs one pixel per cycle, consulting memory as it goes. It doesn't "know" what the final frame will look like—it just follows its state machine, and games manipulate that state to create effects.
-
-**Memory-mapped I/O is elegant but tricky.** Reading $2002 (PPU status) has side effects—it clears the vblank flag and resets the address latch. Writing $2006 twice sets a 14-bit address. These aren't just memory locations; they're hardware interfaces with behavior.
-
-**Cycle accuracy matters more than I expected.** Many games work fine with approximate timing. But the moment you try to run something that uses sprite-0 hits for a status bar, or changes scroll position mid-frame, you discover that "close enough" isn't.
-
-**The 6502's illegal opcodes are real instructions.** They're not random behavior—they're the result of how the CPU's microcode combines operations. `LAX` loads both A and X. `DCP` decrements memory then compares. Games use these, so emulators must support them.
 
 ## Running
 
