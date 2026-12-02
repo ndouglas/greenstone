@@ -2,9 +2,9 @@
 
 An NES emulator written in Rust, with a focus on cycle accuracy and understanding the hardware at a deep level.
 
-Initial development (cycle-accurate CPU implementation, PPU implementation, and basic mapper support) was done without AI.
+Initial development (cycle-accurate CPU implementation, PPU implementation, and basic mapper support) was done without AI. [This commit](https://github.com/ndouglas/greenstone/tree/54d84a20ebfd4b7dde7794999801c0642b3efcf0) marks the end of that phase. In May and June of 2025, I finally managed to get it "feature complete."
 
-In 2026 I started incorporating AI assistance to expand mapper support and use this for experiments with machine learning.
+At some point, I fleshed out this README with ChatGPT, and in 2026 I started incorporating AI assistance to expand mapper support and use this for self-study and experiments with machine learning and mechanistic interpretability. Watch this space 🙂
 
 ## Current State
 
